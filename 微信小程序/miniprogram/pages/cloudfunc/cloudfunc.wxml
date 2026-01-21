@@ -1,0 +1,43 @@
+<!--pages/cloudfunc/cloudfunc.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">云函数</text>
+    <text class="subtitle">后端服务托管与调用</text>
+  </view>
+
+  <view class="openid-section">
+    <view class="section-title">用户身份</view>
+    
+    <view wx:if="{{isLoading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    
+    <view wx:elif="{{isOpenidLoaded}}" class="openid-box">
+      <text class="openid-label">OpenID:</text>
+      <text class="openid-value">{{openid}}</text>
+      <button class="refresh-btn" size="mini" bindtap="refreshOpenid">刷新</button>
+    </view>
+  </view>
+
+  <view class="function-section">
+    <view class="section-title">云函数调用</view>
+    
+    <button class="call-btn" bindtap="callExampleFunction">
+      <text wx:if="{{!isLoading}}">调用示例云函数</text>
+      <text wx:else>调用中...</text>
+    </button>
+    
+    <view wx:if="{{functionResult}}" class="result-box">
+      <view class="result-title">返回结果:</view>
+      <text class="result-content">{{functionResult}}</text>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tips-title">云函数优势</text>
+    <text class="tips-text">• 无需自建服务器，自动弹性伸缩</text>
+    <text class="tips-text">• 支持 Node.js、Python、PHP 等多种语言</text>
+    <text class="tips-text">• 内置微信 SDK，轻松调用微信接口</text>
+    <text class="tips-text">• 自动获取用户 OpenID，无需手动解密</text>
+  </view>
+</view>

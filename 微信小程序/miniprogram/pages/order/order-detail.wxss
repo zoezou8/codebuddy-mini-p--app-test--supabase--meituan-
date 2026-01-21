@@ -1,0 +1,405 @@
+/* pages/order/order-detail.wxss */
+
+.container {
+  background-color: #F7F7F7;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #F7F7F7;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #F3F3F3;
+  border-top: 4rpx solid #07C160;
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin-top: 32rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 状态栏 */
+.status-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 24rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.status-icon {
+  font-size: 48rpx;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* 卡片通用样式 */
+.card {
+  background-color: #FFFFFF;
+  margin: 24rpx;
+  padding: 32rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #E53935;
+}
+
+/* 订单号卡片 */
+.order-card .order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-no {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+}
+
+.order-no .label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.order-no .value {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+.copy-btn {
+  padding: 8rpx 16rpx;
+  background-color: #F5F5F5;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #07C160;
+}
+
+.order-time {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 收货地址卡片 */
+.address-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+}
+
+.address-row .label {
+  font-size: 24rpx;
+  color: #666666;
+  width: 140rpx;
+}
+
+.address-row .value {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+}
+
+.address-row.full .value {
+  line-height: 1.6;
+}
+
+.address-text {
+  word-break: break-all;
+}
+
+/* 金额卡片 */
+.amount-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.amount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.amount-row .label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.amount-row .value {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+.amount-row .value.discount {
+  color: #FFC107;
+}
+
+.amount-row .value.highlight {
+  color: #E53935;
+  font-size: 36rpx;
+}
+
+.payment-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.payment-info .label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.payment-info .value {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+/* 订单备注 */
+.remark-card .remark-content {
+  background-color: #F5F5F5;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  color: #666666;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 商品列表 */
+.goods-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.goods-item {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #EEEEEE;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background-color: #F5F5F5;
+}
+
+.goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.goods-specs {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.goods-amount {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.goods-amount .price {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #E53935;
+}
+
+.goods-amount .quantity {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.goods-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  background-color: #F5F5F5;
+  border-radius: 12rpx;
+}
+
+.goods-total .label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.goods-total .value {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+/* 物流信息卡片 */
+.logistics-card .section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logistics-card .view-btn {
+  padding: 8rpx 16rpx;
+  background-color: #F5F5F5;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #07C160;
+}
+
+.logistics-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.logistics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logistics-row .label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.logistics-row .value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.logistics-empty {
+  text-align: center;
+  padding: 48rpx;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  padding: 24rpx;
+  box-shadow: 0 -2rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.action-btn.primary-btn {
+  background-color: #E53935;
+  color: #FFFFFF;
+}
+
+.action-btn.cancel-btn {
+  background-color: #F5F5F5;
+  color: #666666;
+  border: 1rpx solid #EEEEEE;
+}
+
+/* 客服入口 */
+.service-entry {
+  display: flex;
+  justify-content: center;
+  padding: 24rpx;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx 48rpx;
+  background-color: #F5F5F5;
+  border-radius: 48rpx;
+}
+
+.service-icon {
+  font-size: 36rpx;
+}
+
+.service-text {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}

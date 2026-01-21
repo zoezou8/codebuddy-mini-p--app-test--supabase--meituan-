@@ -1,0 +1,159 @@
+<!-- pages/checkout/checkout.wxml -->
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="header-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+      <text class="header-title">确认订单</text>
+    </view>
+  </view>
+
+  <!-- 地址信息 -->
+  <view class="section address-section">
+    <view class="section-title">收货地址</view>
+    
+    <view wx:if="{{address}}" class="address-card" bindtap="selectAddress">
+      <view class="address-info">
+        <view class="address-header">
+          <text class="receiver-name">{{address.name}}</text>
+          <text class="receiver-phone">{{address.phone}}</text>
+        </view>
+        <view class="address-detail">
+          {{address.province}} {{address.city}} {{address.district}} {{address.detail}}
+        </view>
+      </view>
+      <view class="address-arrow">›</view>
+    </view>
+
+    <view wx:else class="no-address" bindtap="selectAddress">
+      <view class="no-address-icon">📍</view>
+      <text class="no-address-text">请选择收货地址</text>
+    </view>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="section goods-section">
+    <view class="section-title">商品清单</view>
+    
+    <view class="goods-list">
+      <view wx:for="{{cartItems}}" wx:key="id" class="goods-item">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-spec">{{item.spec}}</view>
+          <view class="goods-price-row">
+            <text class="goods-quantity">x{{item.quantity}}</text>
+            <text class="goods-price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="section fee-section">
+    <view class="section-title">费用明细</view>
+    
+    <view class="fee-row">
+      <text class="fee-label">商品小计</text>
+      <text class="fee-value">¥{{feeDetails.goodsTotal}}</text>
+    </view>
+    
+    <view class="fee-row">
+      <text class="fee-label">配送费</text>
+      <text class="fee-value">¥{{feeDetails.deliveryFee}}</text>
+    </view>
+    
+    <view class="fee-row">
+      <text class="fee-label">包装费</text>
+      <text class="fee-value">¥{{feeDetails.packingFee}}</text>
+    </view>
+
+    <view wx:if="{{feeDetails.couponDiscount > 0}}" class="fee-row discount">
+      <text class="fee-label">优惠券</text>
+      <text class="fee-value">-¥{{feeDetails.couponDiscount}}</text>
+    </view>
+
+    <view class="fee-divider"></view>
+
+    <view class="fee-row total">
+      <text class="fee-label total-label">合计</text>
+      <text class="fee-value total-price">¥{{feeDetails.totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="section payment-section">
+    <view class="section-title">支付方式</view>
+    
+    <view class="payment-list">
+      <view 
+        wx:for="{{paymentMethods}}" 
+        wx:key="id"
+        class="payment-item {{selectedPaymentMethod === item.id ? 'active' : ''}}"
+        bindtap="selectPaymentMethod"
+        data-id="{{item.id}}"
+      >
+        <view class="payment-info">
+          <view class="payment-icon">
+            <text wx:if="{{item.icon === 'wechat'}}">💳</text>
+            <text wx:else>💰</text>
+          </view>
+          <text class="payment-name">{{item.name}}</text>
+        </view>
+        <view wx:if="{{selectedPaymentMethod === item.id}}" class="payment-check">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="section coupon-section">
+    <view class="section-title">优惠券</view>
+    
+    <view class="coupon-list">
+      <view 
+        wx:for="{{coupons}}" 
+        wx:key="id"
+        class="coupon-item {{selectedCoupon && selectedCoupon.id === item.id ? 'selected' : ''}}"
+        bindtap="selectCoupon"
+        data-id="{{item.id}}"
+      >
+        <view class="coupon-info">
+          <text class="coupon-name">{{item.name}}</text>
+          <text class="coupon-condition">满¥{{item.condition}}可用</text>
+        </view>
+        <text class="coupon-discount">-¥{{item.discount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section remark-section">
+    <view class="section-title">订单备注</view>
+    <textarea 
+      class="remark-input"
+      placeholder="口味、偏好等要求"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="200"
+    ></textarea>
+  </view>
+
+  <!-- 底部空白占位 -->
+  <view class="bottom-space"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="price-info">
+      <text class="price-label">合计：</text>
+      <text class="price-value">¥{{feeDetails.totalAmount}}</text>
+    </view>
+    <button 
+      class="submit-btn {{loading ? 'loading' : ''}}"
+      bindtap="submitOrder"
+      disabled="{{loading}}"
+    >
+      {{loading ? '提交中...' : '提交订单'}}
+    </button>
+  </view>
+</view>

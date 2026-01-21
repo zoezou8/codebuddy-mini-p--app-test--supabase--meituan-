@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z视界 购物车</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 手机模拟器容器 -->
+    <div class="phone-container">
+        <div class="phone-frame">
+            <!-- 搜索栏（固定在顶部） -->
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="搜索商品" disabled>
+                </div>
+            </div>
+
+            <!-- 页面内容 -->
+            <div class="page-content" id="pageContent">
+                <!-- 购物车页 -->
+                <div class="page cart-page" id="cartPage">
+                    <!-- 活动Banner区 -->
+                    <div class="activity-banner">
+                        <div class="activity-scroll">
+                            <div class="activity-item">
+                                <span class="activity-icon">🎁</span>
+                                <span class="activity-text">新人抽奖</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">🎫</span>
+                                <span class="activity-text">满减优惠</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">💰</span>
+                                <span class="activity-text">限时秒杀</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分类标签 -->
+                    <div class="cart-tabs">
+                        <div class="cart-tab active" data-tab="all">全部</div>
+                        <div class="cart-tab" data-tab="favorite">收藏</div>
+                    </div>
+
+                    <!-- 全选和清空 -->
+                    <div class="cart-header">
+                        <div class="select-all-wrapper">
+                            <div class="checkbox" id="selectAll">
+                                <span class="check-mark"></span>
+                            </div>
+                            <span class="select-all-text">全选</span>
+                        </div>
+                        <div class="clear-btn">清空</div>
+                    </div>
+
+                    <!-- 商品列表 -->
+                    <div class="cart-list">
+                        <!-- 商品项1 -->
+                        <div class="cart-item" data-item="1">
+                            <div class="checkbox">
+                                <span class="check-mark"></span>
+                            </div>
+                            <div class="cart-goods-image">🍎</div>
+                            <div class="cart-goods-info">
+                                <div class="cart-goods-name">红富士苹果</div>
+                                <div class="cart-goods-spec">500g / 箱装</div>
+                                <div class="cart-goods-price-row">
+                                    <div class="cart-goods-price">
+                                        <span class="price-symbol">¥</span>
+                                        <span class="price-value">15.9</span>
+                                        <span class="price-original">¥19.9</span>
+                                    </div>
+                                    <div class="quantity-control">
+                                        <button class="qty-btn minus">-</button>
+                                        <span class="qty">2</span>
+                                        <button class="qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <div class="cart-goods-discount">优惠 ¥4.0</div>
+                            </div>
+                        </div>
+
+                        <!-- 商品项2 -->
+                        <div class="cart-item" data-item="2">
+                            <div class="checkbox">
+                                <span class="check-mark"></span>
+                            </div>
+                            <div class="cart-goods-image">🍓</div>
+                            <div class="cart-goods-info">
+                                <div class="cart-goods-name">草莓</div>
+                                <div class="cart-goods-spec">1盒 / 约500g</div>
+                                <div class="cart-goods-price-row">
+                                    <div class="cart-goods-price">
+                                        <span class="price-symbol">¥</span>
+                                        <span class="price-value">29.9</span>
+                                        <span class="price-original">¥37.9</span>
+                                    </div>
+                                    <div class="quantity-control">
+                                        <button class="qty-btn minus">-</button>
+                                        <span class="qty">1</span>
+                                        <button class="qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <div class="cart-goods-discount">优惠 ¥8.0</div>
+                            </div>
+                        </div>
+
+                        <!-- 商品项3 -->
+                        <div class="cart-item" data-item="3">
+                            <div class="checkbox">
+                                <span class="check-mark"></span>
+                            </div>
+                            <div class="cart-goods-image">🍌</div>
+                            <div class="cart-goods-info">
+                                <div class="cart-goods-name">进口香蕉</div>
+                                <div class="cart-goods-spec">500g</div>
+                                <div class="cart-goods-price-row">
+                                    <div class="cart-goods-price">
+                                        <span class="price-symbol">¥</span>
+                                        <span class="price-value">9.9</span>
+                                        <span class="price-original">¥12.9</span>
+                                    </div>
+                                    <div class="quantity-control">
+                                        <button class="qty-btn minus">-</button>
+                                        <span class="qty">1</span>
+                                        <button class="qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <div class="cart-goods-discount">优惠 ¥3.0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 首页 -->
+                <div class="page home-page" id="homePage" style="display: none;">
+                    <!-- 轮播图 -->
+                    <div class="banner-swiper">
+                        <div class="banner-slide active">
+                            <div class="banner-placeholder">🎉 新品上市</div>
+                        </div>
+                        <div class="banner-slide">
+                            <div class="banner-placeholder">🔥 特惠活动</div>
+                        </div>
+                    </div>
+
+                    <!-- 分类导航（横向滚动） -->
+                    <div class="category-tabs">
+                        <div class="category-scroll">
+                            <div class="category-tab-item active">
+                                <span class="category-tab-name">全部</span>
+                            </div>
+                            <div class="category-tab-item">
+                                <span class="category-tab-name">水果</span>
+                            </div>
+                            <div class="category-tab-item">
+                                <span class="category-tab-name">蔬菜</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 特惠商品区 -->
+                    <div class="section special-offer">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span class="title-icon">🔥</span>
+                                <span class="title-text">特惠商品</span>
+                            </div>
+                            <div class="view-more">
+                                <span>查看更多</span>
+                                <span class="arrow">→</span>
+                            </div>
+                        </div>
+                        <div class="special-offer-grid">
+                            <div class="special-offer-card">
+                                <div class="card-image">🍊</div>
+                                <div class="card-info">
+                                    <span class="card-name">新鲜橙子</span>
+                                    <div class="card-sales">月售2.3k</div>
+                                    <div class="card-tags">
+                                        <span class="tag-save">省5元</span>
+                                    </div>
+                                    <div class="card-price-row">
+                                        <div class="card-price">
+                                            <span class="price-symbol">¥</span>
+                                            <span class="price-value">12.9</span>
+                                            <span class="price-original">¥17.9</span>
+                                        </div>
+                                        <div class="card-btn">
+                                            <span>去选购</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品列表页 -->
+                <div class="page goods-page" id="goodsPage" style="display: none;">
+                    <div class="goods-main-content">
+                        <!-- 左侧分类导航 -->
+                        <div class="category-menu">
+                            <div class="category-item active">
+                                <span class="category-name">全部</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">水果</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">蔬菜</span>
+                            </div>
+                        </div>
+
+                        <!-- 右侧商家列表 -->
+                        <div class="goods-list">
+                            <!-- 筛选标签栏 -->
+                            <div class="filter-bar">
+                                <div class="filter-item active">综合排序</div>
+                                <div class="filter-item">销量</div>
+                                <div class="filter-item">距离</div>
+                                <div class="filter-item">筛选</div>
+                            </div>
+
+                            <!-- 商家卡片列表 -->
+                            <div class="merchant-scroll-view">
+                                <div class="merchant-card">
+                                    <div class="merchant-image">🏪</div>
+                                    <div class="merchant-info">
+                                        <div class="merchant-header">
+                                            <span class="merchant-name">天天鲜果</span>
+                                            <div class="brand-tag">品牌</div>
+                                        </div>
+                                        <div class="merchant-stats">
+                                            <div class="rating-section">
+                                                <span class="rating-score">4.8</span>
+                                                <span class="rating-star">⭐</span>
+                                                <span class="monthly-sales">月售2.3k单</span>
+                                            </div>
+                                        </div>
+                                        <div class="merchant-tags">
+                                            <span class="tag tag-collect">万人收藏好店</span>
+                                            <span class="tag tag-discount">满减优惠</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 优惠券页（已替换为购物车） -->
+                <div class="page coupon-page" id="couponPage" style="display: none;">
+                    <div class="empty-cart">
+                        <span class="empty-icon">🛒</span>
+                        <span class="empty-text">优惠券已迁移至购物车</span>
+                    </div>
+                </div>
+
+                <!-- 个人中心页 -->
+                <div class="page user-page" id="userPage" style="display: none;">
+                    <div class="user-header">
+                        <div class="avatar">👤</div>
+                        <div class="user-info">
+                            <div class="username">用户昵称</div>
+                            <div class="user-id">ID: 123456</div>
+                        </div>
+                    </div>
+                    <div class="user-menu">
+                        <div class="menu-item">
+                            <span class="menu-icon">📦</span>
+                            <span>我的订单</span>
+                            <span class="arrow">→</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">🛒</span>
+                            <span>购物车</span>
+                            <span class="arrow">→</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">📍</span>
+                            <span>收货地址</span>
+                            <span class="arrow">→</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">⚙️</span>
+                            <span>设置</span>
+                            <span class="arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结算栏（固定在底部） -->
+            <div class="checkout-bar">
+                <div class="checkout-info">
+                    <div class="checkout-row">
+                        <span class="checkout-label">优惠</span>
+                        <span class="checkout-value discount">-¥15.00</span>
+                    </div>
+                    <div class="checkout-row">
+                        <span class="checkout-label">合计</span>
+                        <div class="checkout-price-wrapper">
+                            <span class="checkout-symbol">¥</span>
+                            <span class="checkout-price" id="totalPrice">55.70</span>
+                            <span class="checkout-original" id="originalPrice">¥70.70</span>
+                        </div>
+                    </div>
+                    <div class="checkout-row">
+                        <span class="checkout-quantity">共4件</span>
+                    </div>
+                </div>
+                <button class="checkout-btn">去结算</button>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="tab-bar">
+                <div class="tab-item active" data-page="homePage">
+                    <span class="tab-icon">🏠</span>
+                    <span class="tab-label">首页</span>
+                </div>
+                <div class="tab-item" data-page="goodsPage">
+                    <span class="tab-icon">📱</span>
+                    <span class="tab-label">商品</span>
+                </div>
+                <div class="tab-item" data-page="cartPage">
+                    <span class="tab-icon">🛒</span>
+                    <span class="tab-label">购物车</span>
+                </div>
+                <div class="tab-item" data-page="userPage">
+                    <span class="tab-icon">👤</span>
+                    <span class="tab-label">我的</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

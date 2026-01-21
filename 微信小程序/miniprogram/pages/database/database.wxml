@@ -1,0 +1,42 @@
+<!--pages/database/database.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">云数据库</text>
+    <text class="subtitle">NoSQL 数据存储与操作</text>
+  </view>
+
+  <view class="input-section">
+    <input 
+      class="input" 
+      placeholder="请输入要添加的数据" 
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+    />
+    <button class="add-btn" bindtap="addData">添加数据</button>
+  </view>
+
+  <view class="data-list">
+    <view class="section-title">数据列表</view>
+    
+    <view wx:if="{{isLoading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    
+    <view wx:elif="{{dataList.length === 0}}" class="empty">
+      <text>暂无数据</text>
+    </view>
+    
+    <view 
+      wx:else 
+      wx:for="{{dataList}}" 
+      wx:key="_id" 
+      class="data-item"
+    >
+      <view class="data-content">{{item.content}}</view>
+      <view class="data-time">{{item.createTime}}</view>
+      <view class="data-actions">
+        <button class="delete-btn" size="mini" bindtap="deleteItem" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+{
+  "name": "open-wechat-devtools",
+  "version": "1.0.0",
+  "description": "在 Windows 系统上启动微信开发者工具并加载项目",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "wechat",
+    "devtools",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT"
+}

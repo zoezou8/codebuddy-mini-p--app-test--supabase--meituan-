@@ -1,0 +1,80 @@
+{
+  "collections": [
+    {
+      "name": "test",
+      "description": "测试数据集合",
+      "permissions": {
+        "read": "doc._openid == auth.openid || auth.openid == null",
+        "write": "doc._openid == auth.openid || auth.openid == null"
+      },
+      "indexes": [
+        {
+          "name": "create_time_index",
+          "fields": [
+            {
+              "name": "createTime",
+              "order": "desc"
+            }
+          ]
+        },
+        {
+          "name": "openid_index",
+          "fields": [
+            {
+              "name": "_openid",
+              "order": "asc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "description": "用户信息集合",
+      "permissions": {
+        "read": "doc._openid == auth.openid",
+        "write": "doc._openid == auth.openid"
+      },
+      "indexes": [
+        {
+          "name": "openid_index",
+          "fields": [
+            {
+              "name": "_openid",
+              "order": "asc"
+            }
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "description": "文件记录集合",
+      "permissions": {
+        "read": "doc._openid == auth.openid",
+        "write": "doc._openid == auth.openid"
+      },
+      "indexes": [
+        {
+          "name": "upload_time_index",
+          "fields": [
+            {
+              "name": "uploadTime",
+              "order": "desc"
+            }
+          ]
+        },
+        {
+          "name": "openid_index",
+          "fields": [
+            {
+              "name": "_openid",
+              "order": "asc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

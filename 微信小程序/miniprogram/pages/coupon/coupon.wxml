@@ -1,0 +1,95 @@
+<!--pages/coupon/coupon.wxml-->
+<view class="page">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 0 ? 'active' : ''}}"
+      data-tab="0"
+      bindtap="onTabChange"
+    >
+      <text>可用</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 0}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 1 ? 'active' : ''}}"
+      data-tab="1"
+      bindtap="onTabChange"
+    >
+      <text>已使用</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 1}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 2 ? 'active' : ''}}"
+      data-tab="2"
+      bindtap="onTabChange"
+    >
+      <text>已过期</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 2}}"></view>
+    </view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <scroll-view class="coupon-list" scroll-y bindscrolltolower="loadMore">
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!isLoading && couponList.length === 0}}">
+      <text class="empty-icon">🎫</text>
+      <text class="empty-text">暂无优惠券</text>
+    </view>
+
+    <!-- 优惠券卡片 -->
+    <view 
+      class="coupon-card {{item.status === 2 ? 'expired' : item.status === 1 ? 'used' : ''}}"
+      wx:for="{{couponList}}"
+      wx:key="id"
+    >
+      <!-- 左侧金额 -->
+      <view class="coupon-left">
+        <view class="coupon-amount">
+          <text class="amount-symbol">¥</text>
+          <text class="amount-value">{{item.amount}}</text>
+        </view>
+        <text class="coupon-condition">{{item.condition}}</text>
+      </view>
+
+      <!-- 分割线 -->
+      <view class="coupon-divider">
+        <view class="divider-circle top"></view>
+        <view class="divider-line"></view>
+        <view class="divider-circle bottom"></view>
+      </view>
+
+      <!-- 右侧信息 -->
+      <view class="coupon-right">
+        <text class="coupon-name">{{item.name}}</text>
+        <text class="coupon-time">{{item.time}}</text>
+        <text class="coupon-status">{{item.statusText}}</text>
+
+        <!-- 操作按钮 -->
+        <view 
+          class="coupon-btn {{item.status === 0 ? 'primary' : 'disabled'}}"
+          bindtap="onCouponAction"
+          data-item="{{item}}"
+          wx:if="{{item.status === 0}}"
+        >
+          <text>{{item.btnText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <view class="loading-icon"></view>
+      <text class="load-text">加载中...</text>
+    </view>
+    <view class="no-more" wx:else>
+      <text>已经到底啦~</text>
+    </view>
+  </scroll-view>
+
+  <!-- 领券中心入口 -->
+  <view class="coupon-center" bindtap="goToCouponCenter" wx:if="{{activeTab === 0}}">
+    <text class="center-icon">🎁</text>
+    <text class="center-text">领券中心</text>
+    <text class="center-arrow">→</text>
+  </view>
+</view>

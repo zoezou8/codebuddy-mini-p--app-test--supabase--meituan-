@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "Z视界",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}

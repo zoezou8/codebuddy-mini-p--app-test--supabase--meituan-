@@ -1,0 +1,91 @@
+<!--pages/order/order.wxml-->
+<view class="container">
+  <!-- 标签导航 -->
+  <view class="tabs">
+    <view 
+      wx:for="{{[0, 1, 2, 3, 4]}}" 
+      wx:key="*this"
+      class="tab-item {{activeTab === index ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-index="{{index}}"
+    >
+      {{index === 0 ? '全部' : index === 1 ? '待付款' : index === 2 ? '待发货' : index === 3 ? '已收货' : '已退款'}}
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view 
+    class="order-list"
+    scroll-y
+    refresher-enabled
+    refresher-triggered="{{isLoading}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindscrolltolower="onReachBottom"
+  >
+    <view 
+      wx:for="{{orderList}}" 
+      wx:key="_id" 
+      class="order-item"
+      bindtap="goToDetail"
+      data-id="{{item._id}}"
+    >
+      <view class="order-header">
+        <view class="order-no-box">
+          <text class="order-label">订单号：</text>
+          <text class="order-no">{{item.orderNo}}</text>
+        </view>
+        <view class="order-status-box">
+          <text class="status-label">状态：</text>
+          <text class="status-text {{item.status === 0 ? 'pending' : item.status === 1 ? 'paid' : item.status === 2 ? 'shipped' : item.status === 3 ? 'completed' : 'refunded'}}">
+            {{item.statusText}}
+          </text>
+        </view>
+      </view>
+      
+      <view class="order-time">
+        <text>{{item.formatTime}}</text>
+      </view>
+      
+      <!-- 商品信息 -->
+      <view class="goods-preview">
+        <view 
+          wx:for="{{item.items}}" 
+          wx:for-item="goodsItem"
+          wx:key="goodsId" 
+          class="preview-item"
+        >
+          <image 
+            src="{{goodsItem.goodsImage}}" 
+            class="preview-image" 
+            mode="aspectFill"
+          />
+          <view class="preview-info">
+            <text class="preview-name">{{goodsItem.goodsName}}</text>
+            <view class="preview-specs">
+              <text wx:if="{{goodsItem.specs}}">规格：{{goodsItem.specs}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 金额信息 -->
+      <view class="order-footer">
+        <view class="amount-info">
+          <text class="amount-label">订单金额：</text>
+          <text class="amount-value">¥{{item.totalAmount}}</text>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{orderList.length === 0 && !isLoading}}" class="empty">
+    <text>暂无订单</text>
+  </view>
+</view>

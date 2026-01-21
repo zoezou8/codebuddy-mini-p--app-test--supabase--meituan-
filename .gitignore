@@ -1,0 +1,97 @@
+# ==================== Flutter ====================
+# App相关
+/app/build/
+/app/.dart_tool/
+/app/.flutter-plugins
+/app/.flutter-plugins-dependencies
+/app/.packages
+/app/pubspec.lock
+/app/.flutter-plugins-settings
+/app/android/app/debug
+/app/android/app/profile
+/app/android/app/release
+
+# 依赖
+**/node_modules/
+**/node_modules/
+
+# ==================== 微信小程序 ====================
+# 私密配置
+/微信小程序/project.private.config.json
+/微信小程序/miniprogram/sitemap.json
+
+# 编译产物
+/微信小程序/miniprogram/cache/
+/微信小程序/miniprogram/sitemap.json
+
+# 微信开发者工具
+/微信小程序/.DS_Store
+
+# ==================== 后台管理系统 (React/Node.js) ====================
+# 依赖
+/后台/node_modules/
+
+# 构建产物
+/后台/dist/
+/后台/build/
+/后台/.vite/
+
+# 环境配置
+/后台/.env.local
+/后台/.env.production
+/后台/.env.development
+
+# ==================== 通用忽略 ====================
+# 操作系统
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-*
+
+# 日志文件
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 压缩文件
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# 文档
+*.md.backup
+*.md.bak
+
+# ==================== CloudBase ====================
+# 云函数依赖（如果使用本地安装）
+**/node_modules/
+
+# ==================== 其他 ====================
+# CodeBuddy相关
+.codebuddy/temp/
+
+# 用户上传
+/user-uploads/

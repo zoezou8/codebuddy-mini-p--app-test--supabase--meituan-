@@ -1,0 +1,82 @@
+<!-- cart-item.wxml - 购物车商品项组件结构（美团风格） -->
+<view class="cart-item">
+  <!-- 单选框 -->
+  <view 
+    class="checkbox-wrapper" 
+    catchtap="onSelect"
+    data-id="{{item.id}}"
+  >
+    <view class="checkbox {{item.selected ? 'checked' : ''}}">
+      <image wx:if="{{item.selected}}" class="check-icon" src="/images/checked.png" mode="aspectFit"></image>
+    </view>
+  </view>
+  
+  <!-- 商品信息 -->
+  <view class="goods-info" catchtap="onTap">
+    <!-- 商品图片 -->
+    <image 
+      class="goods-image" 
+      src="{{item.image}}" 
+      mode="aspectFill"
+      lazy-load
+    ></image>
+    
+    <!-- 商品名称和价格 -->
+    <view class="text-section">
+      <text class="goods-name">{{item.name}}</text>
+      
+      <!-- 规格 -->
+      <text class="spec-text" wx:if="{{item.spec}}">
+        {{item.spec}}
+      </text>
+      
+      <!-- 价格 -->
+      <view class="price-row">
+        <text class="price-label">¥</text>
+        <text class="price-value">{{item.price}}</text>
+        <text class="price-original" wx:if="{{item.originalPrice && item.originalPrice > item.price}}">
+          ¥{{item.originalPrice}}
+        </text>
+      </view>
+    </view>
+    
+    <!-- 数量控制器 -->
+    <view class="quantity-control">
+      <image 
+        class="quantity-btn" 
+        src="/images/minus.png" 
+        mode="aspectFit"
+        bindtap="onDecrease"
+        data-disabled="{{item.count <= 1}}"
+      ></image>
+      
+      <input 
+        class="quantity-input"
+        type="number"
+        value="{{item.count}}"
+        bindblur="onInputBlur"
+        bindinput="onInputChange"
+        disabled="{{item.count === 1}}"
+      />
+      
+      <image 
+        class="quantity-btn" 
+        src="/images/plus.png" 
+        mode="aspectFit"
+        bindtap="onIncrease"
+        data-max="{{item.count >= 99}}"
+      ></image>
+    </view>
+  </view>
+  
+  <!-- 删除按钮 -->
+  <view 
+    class="delete-btn" 
+    bindlongpress="onLongPress"
+    bindtap="onDelete"
+    data-id="{{item.id}}"
+  >
+    <image class="delete-icon" src="/images/delete.png" mode="aspectFit"></image>
+  </view>
+  
+</view>

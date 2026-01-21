@@ -1,0 +1,42 @@
+<!-- cart-bar.wxml - 购物车底部结算栏组件结构（美团风格） -->
+<view class="cart-bar">
+  <!-- 左侧：全选和数量 -->
+  <view class="bar-left">
+    <!-- 单选框 -->
+    <view 
+      class="select-all-wrapper" 
+      bindtap="onToggleSelectAll"
+    >
+      <view class="checkbox {{selectAll ? 'checked' : ''}}">
+        <image wx:if="{{selectAll}}" class="check-icon" src="/images/checked.png" mode="aspectFit"></image>
+      </view>
+      <text class="select-text">全选</text>
+    </view>
+    
+    <!-- 已选数量 -->
+    <view class="selected-count">
+      <text class="count-label">已选</text>
+      <text class="count-value">{{selectedCount}}</text>
+      <text class="count-unit">件</text>
+    </view>
+  </view>
+  
+  <!-- 右侧：价格和结算按钮 -->
+  <view class="bar-right">
+    <!-- 价格显示 -->
+    <view class="price-section">
+      <text class="price-label">合计：</text>
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{totalPrice}}</text>
+    </view>
+    
+    <!-- 结算按钮 -->
+    <view 
+      class="checkout-btn {{selectedCount === 0 ? 'disabled' : ''}}" 
+      bindtap="onCheckout"
+    >
+      <text>去结算({{selectedCount}})</text>
+    </view>
+  </view>
+  
+</view>

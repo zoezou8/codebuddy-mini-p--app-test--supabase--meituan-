@@ -1,0 +1,80 @@
+<!-- pages/user/user.wxml -->
+<view class="page">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info" bindtap="editProfile">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-details">
+        <view class="user-nickname">{{userInfo.nickname}}</view>
+        <view class="user-level">{{userInfo.memberLevel}}</view>
+      </view>
+      <view class="edit-icon">✎</view>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value">¥{{userInfo.balance}}</view>
+        <view class="stat-label">余额</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{userInfo.points}}</view>
+        <view class="stat-label">积分</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{userInfo.coupons}}</view>
+        <view class="stat-label">优惠券</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{userInfo.orders}}</view>
+        <view class="stat-label">订单</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单状态栏 -->
+  <view class="order-status-bar">
+    <view 
+      wx:for="{{orderStatus}}" 
+      wx:key="id"
+      class="status-item {{selectedOrderStatus === item.id ? 'active' : ''}}"
+      bindtap="selectOrderStatus"
+      data-id="{{item.id}}"
+    >
+      <view class="status-icon">{{item.icon}}</view>
+      <view class="status-name">{{item.name}}</view>
+      <view wx:if="{{item.count > 0}}" class="status-count">{{item.count}}</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view 
+      wx:for="{{menuItems}}" 
+      wx:key="id"
+      class="menu-item"
+      bindtap="handleMenuTap"
+      data-item="{{item}}"
+    >
+      <view class="menu-left">
+        <view class="menu-icon">{{item.icon}}</view>
+        <text class="menu-name">{{item.name}}</text>
+      </view>
+      <view class="menu-right">
+        <text wx:if="{{item.count !== undefined}}" class="menu-count">{{item.count}}</text>
+        <view wx:if="{{item.arrow}}" class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- 底部安全区域占位 -->
+  <view class="safe-area-bottom"></view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "商家列表",
+  "navigationBarBackgroundColor": "#FFC300",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F7F7F7",
+  "backgroundTextStyle": "dark"
+}

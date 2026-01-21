@@ -1,0 +1,184 @@
+/* cart-item.wxss - 购物车商品项样式（美团风格） */
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+/* ========== 单选框 ========== */
+.checkbox-wrapper {
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #E5E5E5;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  position: relative;
+}
+
+.checkbox.checked {
+  background-color: #FFC300;
+  border-color: #FFC300;
+}
+
+.check-icon {
+  width: 24rpx;
+  height: 24rpx;
+  display: none;
+}
+
+.checkbox.checked .check-icon {
+  display: block;
+}
+
+/* ========== 商品信息 ========== */
+.goods-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.goods-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background-color: #F5F5F5;
+}
+
+.text-section {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spec-text {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.price-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-right: 4rpx;
+}
+
+.price-value {
+  font-size: 36rpx;
+  color: #FF4D4F;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.price-original {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+
+/* ========== 数量控制器 ========== */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background-color: #F5F5F5;
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx;
+}
+
+.quantity-btn {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1rpx solid #E5E5E5;
+  border-radius: 8rpx;
+}
+
+.quantity-btn:active {
+  background-color: #F0F0F0;
+}
+
+.quantity-input {
+  width: 80rpx;
+  height: 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  border: none;
+  background: transparent;
+}
+
+.quantity-input:disabled {
+  color: #CCCCCC;
+}
+
+/* ========== 删除按钮 ========== */
+.delete-btn {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 24rpx;
+}
+
+.delete-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* ========== 滑动手势动画 ========== */
+.cart-item {
+  transition: transform 0.2s;
+}
+
+.cart-item.swiping {
+  transform: translateX(-120rpx);
+}
+
+/* ========== 点击效果 ========== */
+.goods-info:active {
+  opacity: 0.8;
+}
+
+.quantity-btn:active {
+  background-color: #E8F5E9;
+}
+
+.delete-btn:active {
+  background-color: #FCE8E8;
+}

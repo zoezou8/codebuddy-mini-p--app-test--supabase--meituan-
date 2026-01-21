@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "购物车",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "cart-item": "/components/cart-item/cart-item",
+    "cart-bar": "/components/cart-bar/cart-bar"
+  }
+}

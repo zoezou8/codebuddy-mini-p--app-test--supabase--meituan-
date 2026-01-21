@@ -1,0 +1,98 @@
+# ==================== 换行符配置 ====================
+# Windows/Linux/Mac统一使用LF作为换行符
+* text=auto eol=lf
+
+# ==================== 文件类型配置 ====================
+# 图片文件
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.ico binary
+*.webp binary
+
+# 字体文件
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# 视频文件
+*.mp4 binary
+*.avi binary
+*.mov binary
+*.wmv binary
+*.mkv binary
+
+# 音频文件
+*.mp3 binary
+*.wav binary
+*.flac binary
+*.aac binary
+*.ogg binary
+
+# 压缩文件
+*.zip binary
+*.rar binary
+*.7z binary
+*.tar binary
+*.gz binary
+
+# Office文档
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.ppt binary
+*.pptx binary
+*.pdf binary
+
+# 微信小程序特殊文件
+*.wxml text diff=html
+*.wxss text diff=css
+*.wxs text diff=javascript
+
+# Flutter/Dart文件
+*.dart text diff=dart
+
+# JavaScript/TypeScript
+*.js text diff=javascript
+*.ts text diff=typescript
+*.jsx text diff=javascript
+*.tsx text diff=typescript
+
+# JSON配置文件
+*.json text diff=json
+
+# YAML配置文件
+*.yaml text diff=yaml
+*.yml text diff=yaml
+
+# Markdown文档
+*.md text diff=markdown
+
+# Shell脚本
+*.sh text eol=lf
+
+# Windows批处理
+*.bat text eol=crlf
+
+# ==================== 行尾差异化处理 ====================
+# Windows批处理文件必须使用CRLF
+*.bat text eol=crlf
+
+# Shell脚本必须使用LF
+*.sh text eol=lf
+
+# ==================== 编程语言差异配置 ====================
+*.py diff=python
+*.java diff=java
+*.php diff=php
+*.cpp diff=cpp
+*.c diff=c
+*.h diff=c
+*.swift diff=swift
+*.rb diff=ruby
+*.go diff=golang
+*.rs diff=rust

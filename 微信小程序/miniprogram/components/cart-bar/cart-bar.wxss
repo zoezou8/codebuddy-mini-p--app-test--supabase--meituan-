@@ -1,0 +1,148 @@
+/* cart-bar.wxss - 购物车底部结算栏样式（美团风格） */
+
+.cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  border-top: 1rpx solid #F5F5F5;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  flex: 1;
+}
+
+/* ========== 全选框 ========== */
+.select-all-wrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #E5E5E5;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  position: relative;
+}
+
+.checkbox.checked {
+  background-color: #FFC300;
+  border-color: #FFC300;
+}
+
+.check-icon {
+  width: 24rpx;
+  height: 24rpx;
+  display: none;
+}
+
+.checkbox.checked .check-icon {
+  display: block;
+}
+
+.select-text {
+  margin-left: 12rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* ========== 数量显示 ========== */
+.selected-count {
+  display: flex;
+  align-items: baseline;
+}
+
+.count-label {
+  font-size: 28rpx;
+  color: #666666;
+  margin-right: 8rpx;
+}
+
+.count-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF4D4F;
+  margin-right: 4rpx;
+}
+
+.count-unit {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* ========== 右侧区域 ========== */
+.bar-right {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  flex: 1;
+}
+
+/* ========== 价格显示 ========== */
+.price-section {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #666666;
+  margin-right: 8rpx;
+}
+
+.price-symbol {
+  font-size: 32rpx;
+  color: #FF4D4F;
+  font-weight: 600;
+  margin-right: 4rpx;
+}
+
+.price-value {
+  font-size: 44rpx;
+  color: #FF4D4F;
+  font-weight: 600;
+}
+
+/* ========== 结算按钮 ========== */
+.checkout-btn {
+  background-color: #FFC300;
+  color: #FFFFFF;
+  min-width: 240rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 0 48rpx;
+  transition: all 0.2s;
+}
+
+.checkout-btn:active {
+  background-color: #FFD700;
+  transform: scale(0.98);
+}
+
+.checkout-btn.disabled {
+  background-color: #CCCCCC;
+  color: #FFFFFF;
+  pointer-events: none;
+}

@@ -1,0 +1,49 @@
+<!--pages/storage/storage.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">云存储</text>
+    <text class="subtitle">文件上传下载与 CDN 加速</text>
+  </view>
+
+  <view class="upload-section">
+    <view class="section-title">上传图片</view>
+    <button class="upload-btn" bindtap="chooseImage">
+      <text wx:if="{{!isUploading}}">选择图片上传</text>
+      <text wx:else>上传中...</text>
+    </button>
+    
+    <view wx:if="{{imageUrl}}" class="preview">
+      <image src="{{imageUrl}}" class="preview-image" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="file-list-section">
+    <view class="section-title">已上传文件</view>
+    
+    <view wx:if="{{fileList.length === 0}}" class="empty">
+      <text>暂无上传文件</text>
+    </view>
+    
+    <view 
+      wx:else 
+      wx:for="{{fileList}}" 
+      wx:key="*this" 
+      class="file-item"
+    >
+      <text class="file-name">{{item}}</text>
+      <button 
+        class="download-btn" 
+        size="mini" 
+        bindtap="downloadFile" 
+        data-fileid="{{item}}"
+      >下载</button>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tips-title">使用说明</text>
+    <text class="tips-text">• 支持图片、文档等多种文件类型</text>
+    <text class="tips-text">• 自动 CDN 加速，访问速度更快</text>
+    <text class="tips-text">• 支持文件权限控制</text>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+<!--pages/index/index.wxml-->
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrapper" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索商品" placeholder-class="placeholder" disabled />
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <scroll-view class="main-content" scroll-y bindscrolltolower="loadMore">
+    <!-- 轮播图 -->
+    <swiper class="banner-swiper" indicator-dots circular autoplay interval="3000">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+
+    <!-- 分类导航 - 横向滚动 -->
+    <view class="category-tabs">
+      <scroll-view class="category-scroll" scroll-x>
+        <view class="category-tab-item {{item.id === selectedCategoryId ? 'active' : ''}}"
+              wx:for="{{categories}}" wx:key="id"
+              bindtap="onCategoryTap"
+              data-id="{{item.id}}">
+          <text class="category-tab-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 特惠商品区 -->
+    <view class="section special-offer">
+      <view class="section-header">
+        <view class="section-title">
+          <text class="title-icon">🔥</text>
+          <text class="title-text">特惠商品</text>
+        </view>
+        <view class="view-more" bindtap="onMoreSpecialOffer">
+          <text>查看更多</text>
+          <text class="arrow">→</text>
+        </view>
+      </view>
+      <view class="special-offer-grid">
+        <view class="special-offer-card" wx:for="{{specialOffers}}" wx:key="id" bindtap="onGoodsTap" data-id="{{item.id}}">
+          <image class="card-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <view class="card-sales">
+              <text>月售{{item.monthlySales}}</text>
+            </view>
+            <view class="card-tags">
+              <text class="tag-save" wx:if="{{item.discountAmount > 0}}">省{{item.discountAmount}}元</text>
+            </view>
+            <view class="card-price-row">
+              <view class="card-price">
+                <text class="price-symbol">¥</text>
+                <text class="price-value">{{item.salePrice}}</text>
+                <text class="price-original">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="card-btn" catchtap="onBuyNow" data-id="{{item.id}}">
+                <text>去选购</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+
+
+    <!-- 加载状态 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <view class="loading-icon"></view>
+      <text class="load-text">加载中...</text>
+    </view>
+    <view class="no-more" wx:else>
+      <text>已经到底啦~</text>
+    </view>
+  </scroll-view>
+</view>

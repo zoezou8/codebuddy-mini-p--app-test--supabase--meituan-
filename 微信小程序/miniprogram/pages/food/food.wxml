@@ -1,0 +1,111 @@
+<!-- food.wxml - 食品商家列表页面 -->
+<view class="food-page">
+
+  <!-- 定位头部 -->
+  <view class="location-header">
+    <view class="location-wrapper" bindtap="chooseLocation">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{location.address || '正在获取定位...'}}</text>
+      <text class="refresh-icon" wx:if="{{!isRefreshing}}">▼</text>
+      <view class="loading-spinner" wx:if="{{isRefreshing}}"></view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索商家、商品名称</text>
+    </view>
+  </view>
+
+  <!-- 筛选标签栏 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{item.active ? 'active' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="value"
+      bindtap="onSortChange"
+      data-sort="{{item.value}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 商家列表 -->
+  <scroll-view
+    class="merchant-list"
+    scroll-y
+    scroll-with-animation
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    refresher-triggered="{{isLoading}}"
+  >
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!isLoading && merchantList.length === 0}}">
+      <text class="empty-icon">🏪</text>
+      <text class="empty-text">暂无商家</text>
+    </view>
+
+    <!-- 商家卡片列表 -->
+    <view
+      class="merchant-card"
+      wx:for="{{merchantList}}"
+      wx:key="id"
+      bindtap="onMerchantTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 商家图片 -->
+      <image class="merchant-image" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+
+      <!-- 商家信息 -->
+      <view class="merchant-info">
+        <!-- 店铺名称和标签 -->
+        <view class="merchant-header">
+          <text class="merchant-name">{{item.name}}</text>
+          <view class="brand-tag" wx:if="{{item.isBrand}}">品牌</view>
+        </view>
+
+        <!-- 评分、销量、配送信息 -->
+        <view class="merchant-stats">
+          <view class="rating-section">
+            <text class="rating-score">{{item.rating}}</text>
+            <text class="rating-star">⭐</text>
+            <text class="monthly-sales">月售{{item.monthlySales}}单</text>
+          </view>
+          <view class="delivery-info">
+            <text class="distance">{{item.distance}}</text>
+            <text class="separator">/</text>
+            <text class="delivery-time">{{item.deliveryTime}}</text>
+          </view>
+        </view>
+
+        <!-- 人均费用 -->
+        <view class="price-section">
+          <text class="price-label">人均</text>
+          <text class="price-value">¥{{item.avgPrice}}</text>
+        </view>
+
+        <!-- 店铺标签 -->
+        <view class="merchant-tags">
+          <text class="tag tag-collect" wx:if="{{item.isCollect}}">万人收藏好店</text>
+          <text class="tag tag-fast" wx:if="{{item.isFastDelivery}}">美团快送</text>
+          <text class="tag tag-discount" wx:if="{{item.hasDiscount}}">满减优惠</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <view class="loading-spinner-small" wx:if="{{isLoading}}"></view>
+      <text class="load-text" wx:if="{{!isLoading}}">加载更多商家</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && merchantList.length > 0}}">
+      <text>没有更多商家了</text>
+    </view>
+  </scroll-view>
+
+</view>

@@ -1,0 +1,97 @@
+<!--login.wxml-->
+<view class="login-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="neon-circle circle-1"></view>
+    <view class="neon-circle circle-2"></view>
+    <view class="neon-circle circle-3"></view>
+  </view>
+  
+  <!-- 头像区域 -->
+  <view class="avatar-section">
+    <view class="avatar-container">
+      <image class="avatar-image" src="{{userAvatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="avatar-glow"></view>
+    </view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <!-- 手机号输入 -->
+    <view class="input-group">
+      <text class="input-label">手机号码</text>
+      <view class="input-container">
+        <input 
+          class="phone-input" 
+          type="number" 
+          placeholder="请输入手机号" 
+          value="{{phoneNumber}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+        />
+        <view class="input-border"></view>
+      </view>
+    </view>
+
+    <!-- 验证码输入 -->
+    <view class="input-group">
+      <text class="input-label">验证码</text>
+      <view class="input-container verification-container">
+        <input 
+          class="verification-input" 
+          type="number" 
+          placeholder="输入验证码" 
+          value="{{verificationCode}}"
+          bindinput="onCodeInput"
+          maxlength="6"
+        />
+        <button 
+          class="get-code-btn {{codeButtonDisabled ? 'disabled' : ''}}" 
+          bindtap="getVerificationCode"
+          disabled="{{codeButtonDisabled}}"
+        >
+          {{codeButtonText}}
+        </button>
+        <view class="input-border"></view>
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <button 
+      class="login-btn {{!canLogin ? 'disabled' : ''}}" 
+      bindtap="handleLogin"
+      disabled="{{!canLogin}}"
+    >
+      <text class="login-btn-text">登录</text>
+      <view class="btn-glow"></view>
+    </button>
+
+    <!-- 微信登录 -->
+    <view class="wechat-login">
+      <button class="wechat-btn" open-type="getUserProfile" bindgetuserprofile="onGetUserProfile">
+        <text class="wechat-icon">💬</text>
+        <text class="wechat-text">微信登录</text>
+      </button>
+    </view>
+
+    <!-- 用户协议 -->
+    <view class="agreement-section">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox class="agreement-checkbox" checked="{{agreedToTerms}}"/>
+          <text class="agreement-text">我已阅读并同意</text>
+          <text class="agreement-link" bindtap="showUserAgreement">用户协议</text>
+          <text class="agreement-text">和</text>
+          <text class="agreement-link" bindtap="showPrivacyPolicy">隐私政策</text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="bottom-decoration">
+    <view class="tech-line line-1"></view>
+    <view class="tech-line line-2"></view>
+    <view class="tech-line line-3"></view>
+  </view>
+</view>

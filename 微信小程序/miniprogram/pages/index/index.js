@@ -6,9 +6,9 @@ Page({
   data: {
     // 轮播图
     banners: [
-      { id: 1, image: 'https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=format&fit=crop&w=750&h=400' },
-      { id: 2, image: 'https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=format&fit=crop&w=750&h=400' },
-      { id: 3, image: 'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=format&fit=crop&w=750&h=400' }
+      { id: 1, image: 'https://picsum.photos/seed/banner1/750/400' },
+      { id: 2, image: 'https://picsum.photos/seed/banner2/750/400' },
+      { id: 3, image: 'https://picsum.photos/seed/banner3/750/400' }
     ],
     // 分类导航 - 删除"全部"
     categories: [
@@ -140,7 +140,7 @@ Page({
         originalPrice: 59.9,
         salePrice: 29.9,
         discountAmount: 30.0,
-        image: 'https://images.pexels.com/photos/6671778/pexels-photo-6671778.jpeg?auto=format&fit=crop&w=400&h=400'
+        image: 'https://picsum.photos/seed/goods1/400/400'
       },
       {
         id: 2,
@@ -149,7 +149,7 @@ Page({
         originalPrice: 89.9,
         salePrice: 49.9,
         discountAmount: 40.0,
-        image: 'https://images.pexels.com/photos/45908/blueberry-fruit-blue-45908.jpeg?auto=format&fit=crop&w=400&h=400'
+        image: 'https://picsum.photos/seed/goods2/400/400'
       },
       {
         id: 3,
@@ -158,7 +158,7 @@ Page({
         originalPrice: 69.9,
         salePrice: 39.9,
         discountAmount: 30.0,
-        image: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=format&fit=crop&w=400&h=400'
+        image: 'https://picsum.photos/seed/goods3/400/400'
       },
       {
         id: 4,
@@ -167,7 +167,7 @@ Page({
         originalPrice: 99.9,
         salePrice: 59.9,
         discountAmount: 40.0,
-        image: 'https://images.pexels.com/photos/1293120/pexels-photo-1293120.jpeg?auto=format&fit=crop&w=400&h=400'
+        image: 'https://picsum.photos/seed/goods4/400/400'
       },
       {
         id: 5,
@@ -176,7 +176,7 @@ Page({
         originalPrice: 89.9,
         salePrice: 69.9,
         discountAmount: 20.0,
-        image: 'https://images.pexels.com/photos/36295/pexels-photo-36295.jpeg?auto=format&fit=crop&w=400&h=400'
+        image: 'https://picsum.photos/seed/goods5/400/400'
       },
       {
         id: 6,
@@ -185,7 +185,7 @@ Page({
         originalPrice: 75.9,
         salePrice: 45.9,
         discountAmount: 30.0,
-        image: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=format&fit=crop&w=400&h=400'
+        image: 'https://picsum.photos/seed/goods6/400/400'
       }
     ]
 

@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/login/login",
     "pages/index/index",
     "pages/goods/goods",
     "pages/goods/goods-detail",
@@ -10,7 +11,9 @@
     "pages/checkout/checkout",
     "pages/order/order",
     "pages/order/order-detail",
-    "pages/user/user"
+    "pages/user/user",
+    "pages/like/like",
+    "pages/profile/profile"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -20,9 +23,9 @@
     "backgroundColor": "#F7F7F7"
   },
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#FFC300",
-    "backgroundColor": "#FFFFFF",
+    "color": "#666666",
+    "selectedColor": "#00FF88",
+    "backgroundColor": "#000000",
     "borderStyle": "black",
     "list": [
       {
@@ -31,14 +34,18 @@
       },
       {
         "pagePath": "pages/goods/goods",
-        "text": "商品"
+        "text": "消息"
       },
       {
-        "pagePath": "pages/coupon/coupon",
-        "text": "优惠券"
+        "pagePath": "pages/cart/cart",
+        "text": "发布"
       },
       {
-        "pagePath": "pages/user/user",
+        "pagePath": "pages/like/like",
+        "text": "喜欢"
+      },
+      {
+        "pagePath": "pages/profile/profile",
         "text": "我的"
       }
     ]

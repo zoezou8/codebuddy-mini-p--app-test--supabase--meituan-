@@ -1,0 +1,48 @@
+/* pages/like/like.wxss */
+page {
+  background-color: #000000;
+  min-height: 100vh;
+}
+
+.like-container {
+  padding: 0 20rpx 40rpx;
+}
+
+/* 标题 */
+.header {
+  padding: 120rpx 20rpx 30rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+/* 瀑布流布局 */
+.waterfall {
+  display: flex;
+  gap: 16rpx;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 图片项 */
+.item {
+  width: 100%;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.item-img {
+  width: 100%;
+  display: block;
+  border-radius: 12rpx;
+}

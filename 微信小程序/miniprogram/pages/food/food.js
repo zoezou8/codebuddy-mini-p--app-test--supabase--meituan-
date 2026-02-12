@@ -208,7 +208,7 @@ Page({
       {
         id: '1',
         name: '美团外卖·黄焖鸡米饭',
-        image: 'https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=format&fit=crop&w=400&h=300',
+        image: 'https://picsum.photos/seed/food1/400/300',
         rating: 4.8,
         monthlySales: 12580,
         avgPrice: 25,
@@ -224,7 +224,7 @@ Page({
       {
         id: '2',
         name: '老乡鸡·中式快餐',
-        image: 'https://images.pexels.com/photos/1639565/pexels-photo-1639565.jpeg?auto=format&fit=crop&w=400&h=300',
+        image: 'https://picsum.photos/seed/food2/400/300',
         rating: 4.9,
         monthlySales: 15630,
         avgPrice: 28,
@@ -240,7 +240,7 @@ Page({
       {
         id: '3',
         name: '兰州拉面王',
-        image: 'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=format&fit=crop&w=400&h=300',
+        image: 'https://picsum.photos/seed/food3/400/300',
         rating: 4.7,
         monthlySales: 8960,
         avgPrice: 22,
@@ -256,7 +256,7 @@ Page({
       {
         id: '4',
         name: '麻辣香锅·小火锅',
-        image: 'https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg?auto=format&fit=crop&w=400&h=300',
+        image: 'https://picsum.photos/seed/food4/400/300',
         rating: 4.6,
         monthlySales: 7520,
         avgPrice: 35,
@@ -272,7 +272,7 @@ Page({
       {
         id: '5',
         name: '必胜客·披萨',
-        image: 'https://images.pexels.com/photos/1108117/pexels-photo-1108117.jpeg?auto=format&fit=crop&w=400&h=300',
+        image: 'https://picsum.photos/seed/food5/400/300',
         rating: 4.8,
         monthlySales: 18240,
         avgPrice: 45,
@@ -288,7 +288,7 @@ Page({
       {
         id: '6',
         name: '老北京炸酱面',
-        image: 'https://images.pexels.com/photos/1251198/pexels-photo-1251198.jpeg?auto=format&fit=crop&w=400&h=300',
+        image: 'https://picsum.photos/seed/food6/400/300',
         rating: 4.5,
         monthlySales: 6380,
         avgPrice: 18,

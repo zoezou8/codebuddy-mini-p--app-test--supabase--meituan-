@@ -1,0 +1,70 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-page">
+  <!-- 头部背景 -->
+  <view class="header-bg">
+    <image class="bg-img" src="https://image.pollinations.ai/prompt/abstract%20blur%20gradient%20colorful%20soft?width=750&height=400&nologo=true" mode="aspectFill"/>
+  </view>
+
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <text class="nav-title">我的</text>
+    <text class="nav-edit" bindtap="onEdit">编辑</text>
+  </view>
+
+  <!-- 用户信息区 -->
+  <view class="user-section">
+    <view class="avatar-box">
+      <image class="avatar" src="https://image.pollinations.ai/prompt/black%20white%20portrait%20man%20hand%20cover%20eyes?width=200&height=200&nologo=true" mode="aspectFill"/>
+      <view class="verify-icon">✓</view>
+    </view>
+    
+    <text class="username">Haozhang</text>
+    
+    <view class="user-stats">
+      <view class="stat-item">
+        <text class="stat-label">粉丝</text>
+        <text class="stat-num">234</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">关注</text>
+        <text class="stat-num">234</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人简介 -->
+  <view class="bio-box">
+    <text class="bio-text {{isExpanded ? 'expanded' : ''}}">我是来自中国的3D艺术家，最近开始关注了NFT，觉得是个非常有意思的事情，作为3D艺术家已经有10多年了，曾为苹果、谷歌等大公司创作过作品，擅长数字艺术和3D建模。</text>
+    <text class="bio-more" bindtap="toggleBio">{{isExpanded ? '收起' : '更多'}}</text>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-box">
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/like/like">
+      <text class="menu-name">我创造的作品</text>
+      <view class="menu-right">
+        <text class="menu-count">5</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/index/index">
+      <text class="menu-name">发布历史</text>
+      <view class="menu-right">
+        <text class="menu-count">23</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/user/user">
+      <text class="menu-name">实名认证</text>
+      <view class="menu-right">
+        <text class="menu-status">未认证</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- LOGO 水印 -->
+  <view class="logo-mark">LOGO</view>
+</view>

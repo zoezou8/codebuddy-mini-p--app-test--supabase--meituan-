@@ -210,12 +210,12 @@ Page({
     const mockMerchants = [];
 
       const merchantImages = [
-        'https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=format&fit=crop&w=400&h=300',
-        'https://images.pexels.com/photos/1639565/pexels-photo-1639565.jpeg?auto=format&fit=crop&w=400&h=300',
-        'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=format&fit=crop&w=400&h=300',
-        'https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg?auto=format&fit=crop&w=400&h=300',
-        'https://images.pexels.com/photos/1108117/pexels-photo-1108117.jpeg?auto=format&fit=crop&w=400&h=300',
-        'https://images.pexels.com/photos/1251198/pexels-photo-1251198.jpeg?auto=format&fit=crop&w=400&h=300'
+        'https://picsum.photos/seed/merchant1/400/300',
+        'https://picsum.photos/seed/merchant2/400/300',
+        'https://picsum.photos/seed/merchant3/400/300',
+        'https://picsum.photos/seed/merchant4/400/300',
+        'https://picsum.photos/seed/merchant5/400/300',
+        'https://picsum.photos/seed/merchant6/400/300'
       ];
 
     for (let i = 0; i < 6; i++) {
